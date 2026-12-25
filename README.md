@@ -1,2 +1,2 @@
 # historyofrappelz.github.io
-An Archive of Rappelz History for all time... ALWAYS 
+An Archive of History Of Rappelz and a continuation of it... for all time... ALWAYS 
