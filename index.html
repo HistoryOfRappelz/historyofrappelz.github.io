@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>History of Rappelz</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;800&family=Alegreya+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d1324;--panel:#151d33;--text:#e6e9f2;--muted:#98a2bd;--gold:#d9b56c;--line:#2a3452}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font:1.1rem/1.7 "Alegreya Sans",sans-serif}
+h1,h2,h3,.brand{font-family:Cinzel,serif;line-height:1.2}
+a{color:inherit;text-decoration:none}
+a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+header{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;align-items:center;padding:1.2rem 6vw;border-bottom:1px solid var(--line)}
+.brand{font-weight:800;color:var(--gold)}
+nav{display:flex;gap:2rem}
+nav a{padding-bottom:4px;border-bottom:2px solid transparent;color:var(--muted)}
+nav a.on{color:var(--text);border-color:var(--gold)}
+.hero{text-align:center;padding:7rem 6vw 5rem;background:radial-gradient(ellipse at 50% 0,#27365f,transparent 70%)}
+h1{font-size:clamp(2.3rem,7vw,5rem);font-weight:800}
+.hero p{color:var(--muted);margin-top:1rem}
+main{max-width:760px;margin:0 auto;padding:2rem 6vw 5rem}
+h2{color:var(--gold);margin-bottom:1.2rem;font-size:2rem}
+.story p{margin-bottom:1.2rem;white-space:pre-line}
+.list a{display:flex;justify-content:space-between;gap:1rem;padding:1.1rem .5rem;border-bottom:1px solid var(--line)}
+.list a:hover{background:var(--panel);color:var(--gold)}
+.list b{font:500 1.3rem Cinzel,serif}
+.list span{color:var(--muted);text-align:right}
+img{max-width:100%;margin-bottom:1.5rem;border-radius:4px}
+.pager{display:flex;justify-content:space-between;gap:1rem;margin-top:3rem;color:var(--gold)}
+footer{text-align:center;color:var(--muted);font-size:.9rem;padding:2rem;border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="#about">History of Rappelz</a>
+  <nav><a id="tab-about" href="#about">About</a><a id="tab-epics" href="#epics">Epics</a></nav>
+</header>
+<div id="page"></div>
+<footer>A fan-made site. Not affiliated with the owners or publishers of Rappelz.</footer>
+
+<script>
+/* ============ EDIT YOUR CONTENT HERE ============ */
+
+const ABOUT = `Rappelz is a free-to-play fantasy MMORPG, originally developed in Korea by nFlavor. Over many years it has grown through a long series of major updates known as Epics.
+
+This site collects that history, one Epic at a time: what was added, what changed, and what players remember.`;
+
+/* For each Epic you can fill in:
+   name  = the Epic's title        date  = release date
+   image = picture file name, for example "epic1.jpg"
+   story = your text, between the two ` marks              */
+const EPICS = [
+  { number: "1",    name: "", date: "", image: "", story: `` },
+  { number: "2",    name: "", date: "", image: "", story: `` },
+  { number: "3",    name: "", date: "", image: "", story: `` },
+  { number: "4",    name: "", date: "", image: "", story: `` },
+  { number: "5.1",  name: "", date: "", image: "", story: `` },
+  { number: "5.2",  name: "", date: "", image: "", story: `` },
+  { number: "6.1",  name: "", date: "", image: "", story: `` },
+  { number: "6.2",  name: "", date: "", image: "", story: `` },
+  { number: "6.3",  name: "", date: "", image: "", story: `` },
+  { number: "7.1",  name: "", date: "", image: "", story: `` },
+  { number: "7.2",  name: "", date: "", image: "", story: `` },
+  { number: "7.3",  name: "", date: "", image: "", story: `` },
+  { number: "7.4",  name: "", date: "", image: "", story: `` },
+  { number: "8.1",  name: "", date: "", image: "", story: `` },
+  { number: "8.2",  name: "", date: "", image: "", story: `` },
+  { number: "8.3",  name: "", date: "", image: "", story: `` },
+  { number: "9.1",  name: "", date: "", image: "", story: `` },
+  { number: "9.2",  name: "", date: "", image: "", story: `` },
+  { number: "9.3",  name: "", date: "", image: "", story: `` },
+  { number: "9.4",  name: "", date: "", image: "", story: `` },
+  { number: "9.5",  name: "", date: "", image: "", story: `` },
+  { number: "9.6",  name: "", date: "", image: "", story: `` },
+  { number: "9.7",  name: "", date: "", image: "", story: `` },
+  { number: "9.8",  name: "", date: "", image: "", story: `` },
+  { number: "9.9",  name: "", date: "", image: "", story: `` },
+  { number: "9.10", name: "", date: "", image: "", story: `` }
+];
+
+/* ====== No need to change anything below ====== */
+const page = document.getElementById("page");
+
+function add(parent, tag, text, cls) {
+  const el = document.createElement(tag);
+  if (text) el.textContent = text;
+  if (cls) el.className = cls;
+  parent.appendChild(el);
+  return el;
+}
+function paragraphs(parent, text) {
+  text.trim().split(/\n\s*\n/).forEach(t => add(parent, "p", t));
+}
+function show() {
+  const hash = location.hash.slice(1) || "about";
+  const i = EPICS.findIndex(e => "epic-" + e.number.replace(".", "-") === hash);
+  const isEpics = hash === "epics" || i >= 0;
+  document.getElementById("tab-about").className = isEpics ? "" : "on";
+  document.getElementById("tab-epics").className = isEpics ? "on" : "";
+  page.innerHTML = "";
+
+  if (!isEpics) {
+    const hero = add(page, "div", "", "hero");
+    add(hero, "h1", "History of Rappelz");
+    add(hero, "p", "Every Epic, from the first to 9.10.");
+  }
+  const main = add(page, "main", "", "story");
+
+  if (i >= 0) {
+    const e = EPICS[i];
+    add(main, "h2", "Epic " + e.number + (e.name ? ": " + e.name : ""));
+    if (e.date) add(main, "p", e.date);
+    if (e.image) { const img = add(main, "img"); img.src = e.image; img.alt = "Epic " + e.number; }
+    paragraphs(main, e.story || "This chapter has not been written yet.");
+    const pager = add(main, "div", "", "pager");
+    [[EPICS[i - 1], "Previous: "], [EPICS[i + 1], "Next: "]].forEach(([n, label]) => {
+      const a = add(pager, n ? "a" : "span", n ? label + "Epic " + n.number : "");
+      if (n) a.href = "#epic-" + n.number.replace(".", "-");
+    });
+  } else if (isEpics) {
+    add(main, "h2", "Epics");
+    const list = add(main, "div", "", "list");
+    EPICS.forEach(e => {
+      const a = add(list, "a");
+      a.href = "#epic-" + e.number.replace(".", "-");
+      add(a, "b", "Epic " + e.number);
+      add(a, "span", e.name);
+    });
+  } else {
+    add(main, "h2", "About");
+    paragraphs(main, ABOUT);
+  }
+  scrollTo(0, 0);
+}
+addEventListener("hashchange", show);
+show();
+</script>
+</body>
+</html>
